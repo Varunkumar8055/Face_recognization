@@ -135,9 +135,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> None:
-    args = build_parser().parse_args()
+    parser = build_parser()
+    args = parser.parse_args()
+    if args.command == "enroll" and not args.name.strip():
+        parser.error("--name must not be empty.")
     if args.command == "recognize" and not -1.0 <= args.threshold <= 1.0:
-        raise ValueError("The similarity threshold must be between -1 and 1.")
+        parser.error("--threshold must be between -1 and 1.")
 
     recognizer = FaceRecognizer()
     if args.command == "enroll":
